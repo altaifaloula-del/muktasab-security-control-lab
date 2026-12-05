@@ -1,0 +1,1 @@
+synthetic_key=LABSYNTH_07YU66084CF8ZYT77TT1TAHS # gitleaks:allow
