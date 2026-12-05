@@ -1,0 +1,13 @@
+name: ping-wr
+on:
+  workflow_run:
+    workflows: [pr-trigger]
+    types: [completed]
+permissions:
+  contents: read
+jobs:
+  ping:
+    name: ping-wr
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "head=${{ github.event.workflow_run.head_sha }} sha=${{ github.sha }}"
