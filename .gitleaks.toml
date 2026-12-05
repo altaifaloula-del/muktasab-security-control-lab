@@ -6,3 +6,6 @@ id = "lab-synthetic-secret"
 description = "synthetic lab secret"
 regex = '''LABSYNTH_[A-Z0-9]{24}'''
 keywords = ["labsynth_"]
+
+[allowlist]
+regexes=["LABSYNTH_"]
