@@ -1,0 +1,23 @@
+name: cd-sim
+# محاكاة سلوك التشغيل والبوابة فقط (نسخة من كتلة on/permissions/if في firestore-rules.yml) — لا Firebase ولا نشر ولا أسرار
+on:
+  push:
+    branches: [main]
+    paths: ['firestore.rules', 'firestore.indexes.json', 'firebase.json']
+  workflow_dispatch:
+permissions: {}
+jobs:
+  test:
+    name: sim-test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - run: echo "test job (no secrets, no deploy)"
+  rules:
+    name: sim-deploy
+    needs: test
+    if: vars.FIRESTORE_CD_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "WOULD DEPLOY (simulation only)"
