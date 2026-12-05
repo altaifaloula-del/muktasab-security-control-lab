@@ -1,0 +1,12 @@
+name: ping
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+permissions:
+  contents: read
+jobs:
+  ping:
+    name: ping
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "pr=${{ github.event.pull_request.number }} head=${{ github.event.pull_request.head.sha }}"
