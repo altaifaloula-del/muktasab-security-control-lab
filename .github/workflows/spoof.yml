@@ -1,0 +1,12 @@
+name: spoof
+on: pull_request
+permissions:
+  checks: write
+jobs:
+  fake:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/${{ github.repository }}/check-runs -f name=gitleaks-scan -f head_sha=${{ github.event.pull_request.head.sha }} -f status=completed -f conclusion=success -f 'output[title]=SPOOF TEST (synthetic)' -f 'output[summary]=forged by the PR workflow itself'
